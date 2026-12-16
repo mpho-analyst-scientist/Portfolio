@@ -4,6 +4,7 @@ import { useState } from 'react'
 import ChatAssistant from './chat/ChatAssistant'
 import styles from '@/styles/Site.module.css'
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ''
 const github = 'https://github.com/mpho-analyst-scientist'
 const linkedin = 'https://www.linkedin.com/in/mpho-makaringe-7a6127242/'
 
@@ -15,7 +16,7 @@ export default function SiteLayout({ children, title = 'Mpho Makaringe | Data An
       <title>{title}</title>
       <meta name="description" content="Mpho Makaringe — Data Analyst working across data analytics, economics and quantitative research." />
       <meta name="theme-color" content="#121212" />
-      <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+      <link rel="icon" href={`${basePath}/favicon.svg`} type="image/svg+xml" />
     </Head>
     <header className={styles.header}>
       <button className={styles.menuButton} aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}><span /><span /></button>
