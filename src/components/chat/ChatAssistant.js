@@ -9,21 +9,30 @@ export default function ChatAssistant() {
   const [typing, setTyping] = useState(false)
   const [messages, setMessages] = useState([{ role: 'assistant', text: 'Hello, I’m ECONOVA — Mpho’s Economics & Data Assistant. I’m a demo right now, but you can ask about Mpho’s background, skills or experience.' }])
   const endRef = useRef(null)
+
   useEffect(() => {
     function openChat() { setOpen(true); setMinimized(false) }
     document.addEventListener('open-econova', openChat)
     return () => document.removeEventListener('open-econova', openChat)
   }, [])
+
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: 'smooth' }) }, [messages, typing, open])
+
   function send(event) {
     event.preventDefault()
     const message = input.trim()
     if (!message || typing) return
     setMessages(current => [...current, { role: 'user', text: message }])
-    setInput(''); setTyping(true)
-    window.setTimeout(() => { setMessages(current => [...current, { role: 'assistant', text: getDemoResponse(message) }]); setTyping(false) }, 650)
+    setInput('')
+    setTyping(true)
+    window.setTimeout(() => {
+      setMessages(current => [...current, { role: 'assistant', text: getDemoResponse(message) }])
+      setTyping(false)
+    }, 650)
   }
-  if (!open || minimized) return <button className={styles.launcher} onClick={() => { setOpen(true); setMinimized(false) }}> <span className={styles.onlineDot} /> ECONOVA <span aria-hidden="true">↗</span></button>
+
+  if (!open || minimized) return <button className={styles.launcher} aria-label="Open ECONOVA chat" onClick={() => { setOpen(true); setMinimized(false) }}><span className={styles.onlineDot} /> ECONOVA <span aria-hidden="true">↗</span></button>
+
   return <section className={styles.chat} aria-label="ECONOVA chat">
     <div className={styles.chatHeader}><div className={styles.botMark}>E</div><div className={styles.chatTitle}><strong>ECONOVA</strong><small>Mpho&apos;s Economics &amp; Data Assistant</small></div><button aria-label="Minimise chat" onClick={() => setMinimized(true)}>−</button><button aria-label="Close chat" onClick={() => { setOpen(false); setMinimized(false) }}>×</button></div>
     <div className={styles.demoNotice}>DEMO MODE <span>No AI model connected</span></div>
