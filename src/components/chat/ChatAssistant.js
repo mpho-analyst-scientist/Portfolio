@@ -31,7 +31,7 @@ export default function ChatAssistant() {
     }, 650)
   }
 
-  if (!open || minimized) return <button className={styles.launcher} aria-label="Open ECONOVA chat" onClick={() => { setOpen(true); setMinimized(false) }}><span className={styles.onlineDot} /> ECONOVA <span aria-hidden="true">↗</span></button>
+  if (!open || minimized) return null
 
   return <section className={styles.chat} aria-label="ECONOVA chat">
     <div className={styles.chatHeader}><div className={styles.botMark}>E</div><div className={styles.chatTitle}><strong>ECONOVA</strong><small>Mpho&apos;s Economics &amp; Data Assistant</small></div><button aria-label="Minimise chat" onClick={() => setMinimized(true)}>−</button><button aria-label="Close chat" onClick={() => { setOpen(false); setMinimized(false) }}>×</button></div>
