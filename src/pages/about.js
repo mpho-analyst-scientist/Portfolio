@@ -20,7 +20,7 @@ const experience = [
 export default function About() {
   return <SiteLayout active="About" title="About | Mpho Makaringe">
     <main>
-      <motion.h1 className={styles.pageTitle} initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.65 }}>An Interest In Data.<br />A Foundation In Economics.</motion.h1>
+      <h1 className={styles.pageTitle}>An Interest In Data.<br />A Foundation In Economics.</h1>
       <section className={`${styles.aboutGrid} ${styles.wrap}`}>
         <motion.div className={styles.bio} initial={{ x: -50, opacity: 0 }} whileInView={{ x: 0, opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
           <h2>Biography</h2>

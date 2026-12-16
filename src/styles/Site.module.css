@@ -1,4 +1,8 @@
 .header { width: 80%; max-width: 1600px; height: 120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 5; }
+.transitionPanel { position: fixed; top: 0; bottom: 0; right: 100%; width: 100vw; height: 100vh; pointer-events: none; }
+.transitionPanelPrimary { background: var(--primary); }
+.transitionPanelLight { background: var(--light); }
+.transitionPanelDark { background: var(--dark); }
 .nav { display: flex; align-items: center; }
 .navLinks { display: flex; align-items: center; gap: 40px; }
 .navLinks a { position: relative; padding: 7px 0; font-size: 15px; font-weight: 500; }
@@ -8,7 +12,8 @@
 .brand:hover { color: var(--background); background: var(--text); }
 .headerSocial { display: flex; align-items: center; gap: 24px; }
 .headerSocial a { width: 30px; height: 30px; display: grid; place-items: center; }
-.headerSocial img { width: 27px; height: 27px; object-fit: contain; }
+.headerSocial img { width: 27px; height: 27px; object-fit: contain; transition: transform .2s ease; }
+.headerSocial a:hover img { transform: translateY(-2px) scale(1.08); }
 .headerSocial a:first-child img { filter: invert(1); }
 .lightTheme .headerSocial a:first-child img { filter: none; }
 .themeButton, .menuButton { color: inherit; background: transparent; border: 0; }
@@ -39,6 +44,15 @@
 .lightbulb img { width: 100%; height: 100%; object-fit: contain; }
 .footer { width: 100%; min-height: 84px; padding: 24px 10%; border-top: 1px solid currentColor; display: flex; justify-content: space-between; align-items: center; font-size: 16px; }
 .footerLinks { display: flex; gap: 24px; text-decoration: underline; }
+.contactDetails { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 0 5% 20px; font-size: 15px; }
+.contactDetails a { text-decoration: underline; text-underline-offset: 3px; }
+.contactSocial { display: none; align-items: center; gap: 20px; }
+.contactSocial a { width: 30px; height: 30px; display: grid; place-items: center; }
+.contactSocial img { width: 27px; height: 27px; object-fit: contain; transition: transform .2s ease; }
+.contactSocial a:hover img { transform: translateY(-2px) scale(1.08); }
+.contactSocial a:first-child img { filter: invert(1); }
+.lightTheme .contactSocial a:first-child img { filter: none; }
+.contactDetailsLinks { display: flex; justify-content: center; gap: 28px; }
 .pageTitle { margin: 15px auto 60px; text-align: center; font-size: clamp(38px, 3.5vw, 48px); line-height: 1.12; font-weight: 700; letter-spacing: -1.2px; }
 .aboutGrid { display: grid; grid-template-columns: 1fr 1fr .65fr; align-items: start; gap: 7%; }
 .bio { padding: 8px 0; }
@@ -119,6 +133,9 @@
   .lightbulb { display: none; }
   .footer { flex-direction: column; gap: 10px; padding: 25px 5%; text-align: center; font-size: 14px; }
   .footerLinks { gap: 18px; }
+  .contactDetails { gap: 10px; padding-bottom: 8px; font-size: 14px; }
+  .contactSocial { display: flex; gap: 18px; }
+  .contactDetailsLinks { flex-direction: column; align-items: center; gap: 8px; }
   .pageTitle { width: 90%; margin: 18px auto 40px; font-size: clamp(32px, 8vw, 40px); line-height: 1.12; letter-spacing: -.8px; }
   .aboutGrid { display: flex; flex-direction: column; gap: 40px; }
   .bio { order: 2; }
